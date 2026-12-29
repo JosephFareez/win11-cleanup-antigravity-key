@@ -1,0 +1,9 @@
+{
+  "AutoStart": true,
+  "MiClickAction": "launch",
+  "MiClickCommand": "\"%LOCALAPPDATA%\\Programs\\antigravity\\Antigravity.exe\"",
+  "AiKeyAction": "launch",
+  "AiKeyCommand": "\"%LOCALAPPDATA%\\Programs\\antigravity\\Antigravity.exe\"",
+  "CopilotKeyAction": "launch",
+  "CopilotKeyCommand": "\"%LOCALAPPDATA%\\Programs\\antigravity\\Antigravity.exe\""
+}

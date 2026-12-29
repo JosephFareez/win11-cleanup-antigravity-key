@@ -68,3 +68,48 @@ powershell -ExecutionPolicy Bypass -File .\scripts\admin-cleanup.ps1
 * `user-cleanup.ps1` skips files currently in use and does **not** touch browser profiles, passwords, or personal documents.
 * `admin-cleanup.ps1` temporarily stops `wuauserv` and `bits` only while clearing old Windows Update downloads, then restarts both services.
 * All registry changes are reversible.
+
+---
+
+<div dir="rtl">
+
+## العربية (مصر) — تنظيف ويندوز 11 وتعطيل Copilot وبرمجة زرار AI لتشغيل Antigravity
+
+مجموعة سكربتات PowerShell خفيفة وآمنة علشان:
+1. **تنظيف ويندوز 11** من سلة المهملات، والملفات المؤقتة (`%TEMP%`)، وتقارير الأعطال (`CrashDumps`)، وكاش تحديثات ويندوز القديم (بتوفر أكتر من 3 جيجابايت).
+2. **تعطيل Windows Copilot** (إخفاء الزرار، تعطيل سياسة النظام، وإلغاء الشريط الجانبي في Edge) و**إيقاف التتبع والإعلانات والبيانات غير الضرورية**.
+3. **إعادة برمجة زرار AI / Mi الفعلي في اللابتوب** (تمت التجربة على **Redmi Book Pro 15 2022** عبر واجهة `MIFS` باستخدام أداة [Xi Control](https://github.com/Oksion/XiControl) مفتوحة المصدر) علشان يفتح **Antigravity** بضغطة واحدة.
+
+### البرومبت الأصلي (Original Prompt)
+
+> تنظيف ويندوز من المهملات والملفات المؤقتة والبيانات غير الضرورية، وتعطيل Copilot، وتغيير زرار الذكاء الاصطناعي في اللابتوب علشان يفتح Antigravity.
+
+*(النص الإنجليزي الأصلي المستخدم في الإنشاء: `clean my windows up from trash and temp files and un needed mitrics and turn of copilot also i have a button that calls ai agent an you change it to call antigravity ?`)*
+
+### اكتشاف مهم لأجهزة Redmi Book Pro 15 (2022)
+في لابتوب **Redmi Book Pro 15 2022**، زرار الذكاء الاصطناعي (XiaoAI / Mi) مش بيبعت كود كيبورد عادي — بيتعامل مباشرة مع واجهة `MICommonInterface` / `MIFS`. ومع أداة **Xi Control**، الزرار ده بيتقرأ كـ **`MiClickAction`** (مش `AiKeyAction`). بمجرد ربط `MiClickAction` بـ `"launch"` ومسار `Antigravity.exe`، الزرار بيفتح Antigravity فوراً.
+
+### خطوات التشغيل السريع
+
+1. **التنظيف الأساسي وإخفاء Copilot (بدون صلاحيات أدمن):**
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\scripts\user-cleanup.ps1
+   ```
+2. **التنظيف العميق وتعطيل التتبع بالكامل (اختياري — تشغيل كمسؤول Administrator):**
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\scripts\admin-cleanup.ps1
+   ```
+3. **برمجة زرار AI / Mi لتشغيل Antigravity (لأجهزة Xiaomi / Redmi):**
+   * ثبّت أداة **Xi Control**:
+     ```powershell
+     winget install --id Oksion.XiControl --exact --accept-package-agreements --accept-source-agreements
+     ```
+   * افتح **XiControl** مرة واحدة من قائمة Start ثم اقفله من شريط المهام (System Tray).
+   * شغّل سكربت الإعداد التلقائي:
+     ```powershell
+     powershell -ExecutionPolicy Bypass -File .\scripts\configure-xicontrol.ps1
+     ```
+   * افتح **XiControl** تاني وفعّل **Auto-start** من القائمة، واضغط على زرار AI علشان يفتح **Antigravity** فوراً!
+
+</div>
+
